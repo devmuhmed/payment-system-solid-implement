@@ -265,5 +265,5 @@ Then open `http://localhost:8000`, you'll see:
 
 ### 🧑‍💻 Author
 
-**Mohamed Hassan**
+**Mohamed Hasan**
 *Example project to demonstrate clean PHP architecture with SOLID principles.*
