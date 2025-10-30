@@ -7,15 +7,11 @@ class PaymentFactory
 {
     public static function create(string $gateway): PaymentGatewayInterface
     {
-        switch (strtolower($gateway)) {
-            case 'stripe':
-                return new StripePayment();
-            case 'paypal':
-                return new PayPalPayment();
-            case 'fatoorah':
-                return new FatoorahPayment();
-            default:
-                throw new Exception("Unsupported gateway: $gateway");
-        }
+        return match(strtolower($gateway)) {
+            'stripe' => new StripePayment(),
+            'paypal' => new PayPalPayment(),
+            'fatoorah' => new FatoorahPayment(),
+            default => throw new Exception("Unsupported gateway: $gateway"),
+        };
     }
 }
